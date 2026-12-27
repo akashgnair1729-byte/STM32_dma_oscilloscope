@@ -1,0 +1,13 @@
+Debug/
+Release/
+.metadata/
+*.launch
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.next/
+.idea/
+.vscode/
+.env*

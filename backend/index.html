@@ -1,0 +1,38 @@
+<!-- <!doctype html>
+<meta charset="utf-8">
+<title>STM32 Mini Oscilloscope</title>
+<body style="font-family:monospace;padding:16px">
+<h2>STM32 Mini Oscilloscope</h2>
+<canvas id="c" width="1000" height="400" style="width:100%;max-width:1000px;background:#08130c"></canvas>
+<p id="m">waiting for data...</p>
+<p id="s"></p>
+<button id="p">Pause</button>
+<script>
+const c = document.getElementById("c"), g = c.getContext("2d");
+let paused = false;
+document.getElementById("p").onclick = e => {
+  paused = !paused; e.target.textContent = paused ? "Resume" : "Pause";
+};
+function draw(f) {
+  g.clearRect(0, 0, 1000, 400);
+  g.strokeStyle = "#1f3a29"; g.lineWidth = 1; g.beginPath();
+  for (let i = 0; i <= 10; i++) { g.moveTo(i*100, 0); g.lineTo(i*100, 400); }
+  for (let j = 0; j <= 8; j++)  { g.moveTo(0, j*50);  g.lineTo(1000, j*50); }
+  g.stroke();
+  g.strokeStyle = "#3dff7a"; g.lineWidth = 2; g.beginPath();
+  f.samples.forEach((v, i) => {
+    const x = i / (f.samples.length - 1) * 1000, y = 400 - v / 4095 * 400;
+    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  });
+  g.stroke();
+}
+const ws = new WebSocket(`ws://${location.host}/ws`);
+ws.onmessage = e => {
+  if (paused) return;
+  const f = JSON.parse(e.data);
+  draw(f);
+  m.textContent = `f=${f.freq} Hz | Vpp=${f.vpp} mV | mean=${f.mean} mV | trig=${f.trig} | ${(512/f.fs*100).toFixed(2)} ms/div | 0.41 V/div`;
+  s.textContent = `ok ${f.ok} | CRC errors ${f.crc_err} | bad length ${f.badlen} | seq gaps ${f.seq_gaps} | MCU overruns ${f.ov}`;
+};
+ws.onclose = () => m.textContent = "disconnected: refresh the page";
+</script> -->
